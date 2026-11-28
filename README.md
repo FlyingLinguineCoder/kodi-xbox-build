@@ -69,7 +69,7 @@ For every release, follow the install steps on a fresh Windows installation and 
 
 | Repository version | Platform | Result |
 | --- | --- | --- |
-| 0.2.3 | Windows x64, Kodi 22.0 RC2 | TMDb Helper 6.22.7 discovered and selected Red Light 3.2.2 for movies and episodes. Layout, repeat apply, targeted repair, custom overrides and rollback passed in an isolated profile. |
+| 0.2.3 | Windows x64, Kodi 22.0 RC2 | A fresh public installation enabled all eleven components. After applying the layout, TMDb Helper 6.22.7 launched Red Light 3.2.2 in Source Select mode for a movie and an episode. Repeat setup, custom overrides, repair and rollback also passed. |
 | 0.2.3 | Xbox Series X/S and playback services | Console validation and playback from an authenticated source remain pending. |
 | 0.2.2 | Windows x64, Kodi 22.0 RC2 | Installed all eleven components from a fresh profile, restored the missing keymap, and opened and closed Player Process Info during Red Light 3.2.2 playback of a local test video. |
 | 0.2.2 | Xbox Series X/S | The owner verified the shortcut on Series X. Installer hardware testing is pending. |

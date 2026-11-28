@@ -6,7 +6,9 @@ Windows x64 Kodi 22.0 RC2 loaded the packaged wizard with TMDb Helper 6.22.7 and
 
 Two successive layout applications and rollbacks passed. The dedicated repair filled an empty episode default while retaining a custom movie default. Repeating repair preserved the file timestamp and checkpoint count. A later preference change and edited player file survived rollback. A separate reconfigured player retained precedence over a restored base definition.
 
-The prepublication Windows run used staged packages. The HTTP loopback ZIP appeared in File manager, but its catalog checksum fetch failed in Kodi. The actual player tests used an isolated profile with the components installed. Authenticated source listing, sustained provider playback and Xbox Series X/S installation and playback remain unverified.
+The live HTTPS installation passed on a second, fresh Windows x64 Kodi 22.0 RC2 profile. Kodi browsed the public File manager source, installed repository.kodixbox 0.2.3 through the ZIP picker, installed Kodi Xbox Setup 0.2.3, and enabled all eleven components. After the initial layout, Kodi opened one movie and one episode through TMDb Helper. Its native script runner invoked Red Light’s `playback.media` with `autoplay=false` in both cases. The movie carried its TMDb ID and the episode carried its series TMDb ID, season and episode. The dedicated repair had never run on this profile. The published bootstrap, wizard ZIP, five catalogs and SHA-256 checks passed. [Release workflow](https://github.com/FlyingLinguineCoder/kodi-xbox-build/actions/runs/46195641048)
+
+The prepublication HTTP loopback test stopped at its catalog checksum fetch. The production HTTPS source completed the same installation workflow. Authenticated source listing, sustained provider playback and Xbox Series X/S installation and playback remain unverified.
 
 ## Version 0.2.2 · Hold X for video statistics
 
