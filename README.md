@@ -61,6 +61,8 @@ For every release, follow the install steps on a fresh Windows installation and 
 
 | Repository version | Platform | Result |
 | --- | --- | --- |
+| 0.2.2 | Windows x64, Kodi 22.0 RC2 | Installed all eleven components from a fresh profile, restored the missing keymap, and opened and closed Player Process Info during Red Light 3.2.2 playback of a local test video. |
+| 0.2.2 | Xbox Series X/S | The owner verified the shortcut on Series X. Installer hardware testing is pending. |
 | 0.2.1 | Windows x64, Kodi 22.0 RC2 | Clean public install of all eleven components. EZ Maintenance+ opened with both automatic cleaning settings off. The targeted repair preserved the other Nimbus widgets. After a cold restart, the weekly route returned 18 titled entries with no reported `get_response` exception. |
 | 0.2.1 | Xbox Series X/S | Pending. A separate test console was unavailable. |
 | 0.1.0, November 28, 2026 catalog | Windows x64, Kodi 21.3 and 22.0 RC2 | Each fresh install browsed the public source, installed the ZIP and wizard, and enabled all nine components. Both installed TMDb Helper 6.22.7, InfoTagger 0.1.0, Jurialmunkey Common 0.2.39, QRCode 6.1.0+matrix.3 and Addon Signals 0.0.6+matrix.1. |

@@ -2,7 +2,7 @@
 
 ## Version 0.2.2 · Hold X for video statistics
 
-Existing users can install the mapping through **Apply layout / Repair / reconfigure → Repair Hold X for video statistics**. The full layout also installs it when watchlist setup is deferred. Repeat release checks cover the fullscreen X actions, the existing Home Hold Y binding, custom keymaps, missing-file repair and repeat repair. Check the controller from fullscreen playback on the next available Series X/S test installation. [Windows results and hardware coverage](STATUS.md)
+The 0.2.2 live Windows installation and Red Light playback checks passed, including repair of a missing mapping. Existing users can install the mapping through **Apply layout / Repair / reconfigure → Repair Hold X for video statistics**. The full layout also installs it when watchlist setup is deferred. Repeat release checks cover the fullscreen X actions, the existing Home Hold Y binding, custom keymaps, missing-file repair and repeat repair. Check the controller from fullscreen playback on the next available Series X/S test installation. [Windows results and hardware coverage](STATUS.md)
 
 ## Version 0.2.1 · November 28, 2026
 

@@ -6,6 +6,8 @@ On Windows x64 Kodi 22.0 RC2 with Nimbus Plus, the staged wizard installed the f
 
 The publisher retired its Red Light 3.2.0 ZIP. The catalog now points to the publisher’s 3.2.2 at the same official source. All three imports and the 549 existing setting definitions kept their IDs, types and defaults. A nondefault setting survived the Windows upgrade test. The 27-widget layout and Instant Refresh package match 0.2.1.
 
+A fresh Windows Kodi 22.0 RC2 profile also browsed the live GitHub Pages source, installed the 0.2.2 ZIP and wizard, and enabled all eleven components. The optional MDBList Scrobbler install prompt timed out once and succeeded after restarting the same profile. The downloaded wizard applied the mapping, restored a missing file, and repeated repair without rewriting it. During playback through Red Light 3.2.2, Kodi opened the OSD and opened and closed Player Process Info.
+
 The owner confirmed the Hold X shortcut on a real Xbox Series X running Nimbus Plus. The 0.2.2 installer and repair still await physical Xbox Series X/S testing. The Windows playback test used local media without a provider account.
 
 ## Version 0.2.1 · November 28, 2026
