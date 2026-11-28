@@ -10,18 +10,24 @@ Enter this address in Kodi File manager. The first character is `h`. Include the
 https://flyinglinguinecoder.github.io/kodi-xbox-build/
 ```
 
-1. On Xbox, use the D-pad to move, **A** to select, and **B** to go back. From Kodi Home, select the **Settings** gear, then **File manager â†’ Add source â†’ <None>**. Clear the entire path field, enter the address above, and select **OK**. In the name field enter **Xbox Build**, then select **OK** to save.
-2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.2.0.zip**. Go to **Settings â†’ System â†’ Add-ons** and enable **Unknown sources**. In the same section choose **Update official add-ons from â†’ Any repositories**. If the option is hidden, select the settings level at the bottom left until it reads **Standard** or higher. This setting applies to all installed repositories. The tested installation uses the built-in Kodi repository and Kodi Xbox Build.
-3. Go to **Settings â†’ Add-ons â†’ Install from zip file â†’ Xbox Build**. Select **repository.kodixbox-0.2.0.zip** and wait for the **Kodi Xbox Build** installation notification.
-4. Select **Install from repository â†’ Kodi Xbox Build â†’ Program add-ons â†’ Kodi Xbox Setup â†’ Install**.
-5. Open **Kodi Xbox Setup â†’ Install components**. Install **MDBList Instant Refresh**, Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. Confirm Kodi’s dependency prompts. In **Settings â†’ Add-ons â†’ My add-ons â†’ Video add-ons â†’ TMDb Helper**, verify the installed version is **6.22.7** for this release. Select Nimbus Plus in **Settings â†’ Interface â†’ Skin**.
+1. On Xbox, use the D-pad to move, **A** to select, and **B** to go back. From Kodi Home, select the **Settings** gear, then **File manager → Add source → <None>**. Clear the entire path field, enter the address above, and select **OK**. In the name field enter **Xbox Build**, then select **OK** to save.
+2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.2.1.zip**. Go to **Settings → System → Add-ons** and enable **Unknown sources**. In the same section choose **Update official add-ons from → Any repositories**. If the option is hidden, select the settings level at the bottom left until it reads **Standard** or higher. This setting applies to all installed repositories. The tested installation uses the built-in Kodi repository and Kodi Xbox Build.
+3. Go to **Settings → Add-ons → Install from zip file → Xbox Build**. Select **repository.kodixbox-0.2.1.zip** and wait for the **Kodi Xbox Build** installation notification.
+4. Select **Install from repository → Kodi Xbox Build → Program add-ons → Kodi Xbox Setup → Install**.
+5. Open **Kodi Xbox Setup → Install components**. Install **MDBList Instant Refresh**, Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. Confirm Kodi’s dependency prompts. In **Settings → Add-ons → My add-ons → Video add-ons → TMDb Helper**, verify the installed version is **6.22.7** for this release. Select Nimbus Plus in **Settings → Interface → Skin**.
 6. Reopen the wizard and choose **Apply layout / Repair / reconfigure**. Select or create your own watchlists, or defer linking. Review the changes before applying them. The wizard saves a local restore point.
 
-You can also download the [repository ZIP](https://raw.githubusercontent.com/FlyingLinguineCoder/kodi-xbox-build/main/repository.kodixbox-0.2.0.zip) and select it from storage using **Install from zip file**. GitHub's green **Code > Download ZIP** downloads the source tree; Kodi expects the repository ZIP linked above.
+You can also download the [repository ZIP](https://raw.githubusercontent.com/FlyingLinguineCoder/kodi-xbox-build/main/repository.kodixbox-0.2.1.zip) and select it from storage using **Install from zip file**. GitHub's green **Code > Download ZIP** downloads the source tree; Kodi expects the repository ZIP linked above.
+
+### Update from 0.2.0 and repair Trending Movies
+
+In **Settings → Add-ons**, open the left sidebar and select **Check for updates**. Apply the updates to **Kodi Xbox Build** and **Kodi Xbox Setup**. Both should show **0.2.1**. In Nimbus Plus open **Kodi Xbox Setup → Apply layout / Repair / reconfigure → Repair Trending Movies only**. This switches the original Movies slot 2 to TMDb Helper’s weekly movie feed with unreleased titles hidden. It preserves other widgets, watchlist bindings, and custom routes. Fresh installs receive this route automatically.
+
+**EZ Maintenance+** is optional. To install it, open **Kodi Xbox Setup → Install components → EZ Maintenance+ (optional)**. It appears under Program add-ons. The build packages peno64’s 2026.04.05.0 release with startup cleaning disabled. Scheduled cleaning defaults to zero days. The upstream utility can prompt when cache thresholds are exceeded. Cleaning requires your choice. Existing explicit settings are preserved. [Publisher source](https://github.com/peno64/script.ezmaintenanceplus)
 
 ### Enable or repair MDBList Instant Refresh
 
-If you already have 0.1.0, use **Settings → Add-ons → left sidebar → Check for updates**. Install the available updates to **Kodi Xbox Build** and **Kodi Xbox Setup**. Verify the wizard shows version **0.2.0**, then open **Install components → MDBList Instant Refresh**. Kodi installs the public add-on as version **0.4.0**.
+If you already have 0.1.0, use **Settings → Add-ons → left sidebar → Check for updates**. Install the available updates to **Kodi Xbox Build** and **Kodi Xbox Setup**. Verify the wizard shows version **0.2.1**, then open **Install components → MDBList Instant Refresh**. Kodi installs the public add-on as version **0.4.0**.
 
 Open **Apply layout / Repair / reconfigure → Select or create my two lists**. Enter your own API key in MDBList Sync when prompted. Choose a separate static list for movies and TV series, or create each list. After you confirm the layout, setup discovers the two widget containers and installs the Xbox Home controller mapping. On Home, highlight a movie or series and hold **Y** for half a second. Select **Add to watchlist** or **Remove from watchlist**. The action refreshes the matching widget. To select different lists or restore the mapping, open **MDBList Instant Refresh** from Program add-ons or repeat the repair step. **Roll back** restores the previous local layout and mapping.
 
@@ -33,7 +39,7 @@ Use your own accounts for MDBList, subtitles and playback services. On a configu
 
 ### If TMDb Helper reports a dependency error or shows version 5.4.16
 
-Choose **Any repositories** as described in step 2. Open **Settings â†’ Add-ons**, press left to open the sidebar, then select **Check for updates**. After the refresh, retry TMDb Helper in the wizard. If 5.4.16 is already installed, open **Install from repository â†’ Kodi Xbox Build â†’ Video add-ons â†’ TMDb Helper â†’ Versions** and select **6.22.7** from **Kodi Xbox Build**. InfoTagger **0.1.0** installs as a dependency. You can use the repository ZIP you already installed.
+Choose **Any repositories** as described in step 2. Open **Settings → Add-ons**, press left to open the sidebar, then select **Check for updates**. After the refresh, retry TMDb Helper in the wizard. If 5.4.16 is already installed, open **Install from repository → Kodi Xbox Build → Video add-ons → TMDb Helper → Versions** and select **6.22.7** from **Kodi Xbox Build**. InfoTagger **0.1.0** installs as a dependency. You can use the repository ZIP you already installed.
 
 ## Version 0.1.0
 
