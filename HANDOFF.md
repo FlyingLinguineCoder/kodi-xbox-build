@@ -1,0 +1,12 @@
+# Installation test handoff
+
+The November 28, 2026 repair added InfoTagger 0.1.0 to the existing TMDb catalog. Its SHA-256 is `92041a6a064e294801181b0c98148ab98bc2b6ecd1a9bce51e500b963c84dc1b`. Kodi reads the new catalog on repository refresh. The bootstrap and wizard remain at 0.1.0.
+
+Clean Windows Kodi 21.3 and 22.0 RC2 each installed the public ZIP, setup wizard and all nine choices. Both installed TMDb Helper 6.22.7, InfoTagger 0.1.0, Jurialmunkey Common 0.2.39, QRCode 6.1.0+matrix.3 and Addon Signals 0.0.6+matrix.1. Xbox Series X/S hardware testing is pending. [Full results](STATUS.md)
+
+## Repeat for each release
+
+1. Run `python test_install_source.py` from the public checkout. The test follows the directories in the actual bootstrap and reads the component choices in the actual wizard ZIP. Keep the Windows platform manifest data in `kodi-platforms.json` aligned with the official releases under test.
+2. After publishing, run `python test_install_source.py --live` against the main revision. Check that the live directory, bootstrap, indexes and digest files all agree.
+3. On a fresh Windows installation and a separate Xbox test installation, follow the README using only Kodi's stock repository and Kodi Xbox Build. Select **Any repositories**. Install the wizard, TMDb Helper, the other core components and the four extras. Check the installed versions and origins. A listed or downloadable ZIP is only the first step.
+4. Record the platform, Kodi version, actual package versions, any failures and untested platforms in the release status, README and shared handoff. Keep logs, account data and user profiles local.

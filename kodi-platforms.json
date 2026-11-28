@@ -1,0 +1,88 @@
+{
+  "omega": {
+    "version": "21.3",
+    "info": "https://mirrors.kodi.tv/addons/omega/addons.xml.gz",
+    "checksum": "https://mirrors.kodi.tv/addons/omega/addons.xml.gz?sha256",
+    "datadir": "https://mirrors.kodi.tv/addons/omega",
+    "bundled": {
+      "xbmc.core": {
+        "version": "0.1.0",
+        "abi": "0.1",
+        "imports": []
+      },
+      "xbmc.gui": {
+        "version": "5.17.0",
+        "abi": "5.17.0",
+        "imports": [
+          {
+            "addon": "xbmc.core",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "xbmc.python": {
+        "version": "3.0.1",
+        "abi": "3.0.0",
+        "imports": [
+          {
+            "addon": "xbmc.core",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "script.module.pil": {
+        "version": "5.1.0",
+        "abi": "",
+        "imports": [
+          {
+            "addon": "xbmc.python",
+            "version": "3.0.0"
+          }
+        ]
+      }
+    }
+  },
+  "piers": {
+    "version": "22.0 RC2",
+    "info": "https://mirrors.kodi.tv/addons/piers/addons.xml.gz",
+    "checksum": "https://mirrors.kodi.tv/addons/piers/addons.xml.gz?sha256",
+    "datadir": "https://mirrors.kodi.tv/addons/piers",
+    "bundled": {
+      "xbmc.core": {
+        "version": "0.1.0",
+        "abi": "0.1",
+        "imports": []
+      },
+      "xbmc.gui": {
+        "version": "5.18.0",
+        "abi": "5.17.0",
+        "imports": [
+          {
+            "addon": "xbmc.core",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "xbmc.python": {
+        "version": "3.1.1",
+        "abi": "3.0.0",
+        "imports": [
+          {
+            "addon": "xbmc.core",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "script.module.pil": {
+        "version": "5.1.0",
+        "abi": "",
+        "imports": [
+          {
+            "addon": "xbmc.python",
+            "version": "3.0.0"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -11,10 +11,10 @@ https://flyinglinguinecoder.github.io/kodi-xbox-build/
 ```
 
 1. On Xbox, use the D-pad to move, **A** to select, and **B** to go back. From Kodi Home, select the **Settings** gear, then **File manager → Add source → <None>**. Clear the entire path field, enter the address above, and select **OK**. In the name field enter **Xbox Build**, then select **OK** to save.
-2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.1.0.zip**. Return to **Settings → System → Add-ons** and enable **Unknown sources** if prompted.
+2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.1.0.zip**. Go to **Settings → System → Add-ons** and enable **Unknown sources**. In the same section choose **Update official add-ons from → Any repositories**. If the option is hidden, select the settings level at the bottom left until it reads **Standard** or higher. This setting applies to all installed repositories. The tested installation uses the built-in Kodi repository and Kodi Xbox Build.
 3. Go to **Settings → Add-ons → Install from zip file → Xbox Build**. Select **repository.kodixbox-0.1.0.zip** and wait for the **Kodi Xbox Build** installation notification.
 4. Select **Install from repository → Kodi Xbox Build → Program add-ons → Kodi Xbox Setup → Install**.
-5. Open **Kodi Xbox Setup > Install components**. Install Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. Select Nimbus Plus in **Settings > Interface > Skin**.
+5. Open **Kodi Xbox Setup → Install components**. Install Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. In **Settings → Add-ons → My add-ons → Video add-ons → TMDb Helper**, verify the installed version is **6.22.7** for this release. Select Nimbus Plus in **Settings → Interface → Skin**.
 6. Reopen the wizard and choose **Apply layout / Repair / reconfigure**. Select or create your own watchlists, or defer linking. Review the changes before applying them. The wizard saves a local restore point.
 
 You can also download the [repository ZIP](https://raw.githubusercontent.com/FlyingLinguineCoder/kodi-xbox-build/main/repository.kodixbox-0.1.0.zip) and select it from storage using **Install from zip file**. GitHub's green **Code > Download ZIP** downloads the source tree; Kodi expects the repository ZIP linked above.
@@ -25,17 +25,23 @@ Highlight **Xbox Build** in File manager and open its context menu (Menu button 
 
 Use your own accounts for MDBList, subtitles and playback services. On a configured movie or TV series, hold **Y** on Home to change watchlist membership. Rerun the wizard to repair the bindings or roll back the last layout change. Kodi profiles can share installed skin files; use a separate installation when preserving an existing setup.
 
+### If TMDb Helper reports a dependency error or shows version 5.4.16
+
+Choose **Any repositories** as described in step 2. Open **Settings → Add-ons**, press left to open the sidebar, then select **Check for updates**. After the refresh, retry TMDb Helper in the wizard. If 5.4.16 is already installed, open **Install from repository → Kodi Xbox Build → Video add-ons → TMDb Helper → Versions** and select **6.22.7** from **Kodi Xbox Build**. InfoTagger **0.1.0** installs as a dependency. You can use the repository ZIP you already installed.
+
 ## Version 0.1.0
 
 The repository fetches third-party components from their publishers. The installer has passed a clean local installation rehearsal using the Nimbus Plus renderer, including list migration and rollback. Physical Xbox controller behavior and live account authorization await on-device verification.
 
 ## Installation checks for releases
 
-Run `python test_install_source.py` on a proposed change and `python test_install_source.py --live` after GitHub Pages deploys. The checks read the installation address from this guide, verify the ZIP that Kodi's directory parser can see, and validate the repository manifest and checksum. GitHub Actions runs these checks on pull requests and updates to main.
+Run `python test_install_source.py` on each proposed change. It checks the listing, bootstrap, all repository SHA-256 files, every advertised add-on and the nine choices read directly from the packaged wizard. It follows required imports through the build and official Omega/Piers catalogs, checks minimum versions against the bundled Kodi APIs, and compares the downloadable ZIP manifests with their indexes. Use `--listing-only` for the offline listing check. After deployment, `python test_install_source.py --live` checks the public address, ZIP, and all five live catalogs and digests. GitHub Actions runs the proposed-release checks on pull requests and main, and the live check on main.
 
-For a release, also open the published source in File manager on a clean Windows Kodi profile and an Xbox Series X/S, select the ZIP through **Install from zip file**, and confirm **Kodi Xbox Build** appears under **Install from repository**. Record the Kodi version, platform and outcome for each test.
+For every release, follow the install steps on a fresh Windows installation and a separate Xbox Series X/S. Install the wizard, TMDb Helper and every offered component. Record the installed versions of TMDb Helper and its dependencies in STATUS.md and the handoff. Mark unavailable hardware as pending.
 
 | Repository version | Platform | Result |
 | --- | --- | --- |
-| 0.1.0 | Windows, Kodi 21.3 and 22.0 RC2 | File manager displayed the published ZIP. Selecting it through **Install from zip file** installed and enabled the repository. |
-| 0.1.0 | Xbox Series X/S | Physical console verification pending. |
+| 0.1.0, November 28, 2026 catalog | Windows x64, Kodi 21.3 and 22.0 RC2 | Each fresh install browsed the public source, installed the ZIP and wizard, and enabled all nine components. Both installed TMDb Helper 6.22.7, InfoTagger 0.1.0, Jurialmunkey Common 0.2.39, QRCode 6.1.0+matrix.3 and Addon Signals 0.0.6+matrix.1. |
+| 0.1.0 | Xbox Series X/S | Pending. A separate test console was unavailable. |
+
+The Windows 21.3 control run with the default repository preference installed TMDb Helper 5.4.16 and InfoTagger 0.0.8. See the [release status](STATUS.md) and [test handoff](HANDOFF.md).

@@ -77,10 +77,24 @@ def check(live):
     require(manifest.find(extension) is not None and
             ET.tostring(manifest.find(extension)) == ET.tostring(repo.find(extension)),
             "Bootstrap repository configuration differs from addons.xml")
+    if live:
+        for directory in manifest.findall(extension + "/dir"):
+            info = directory.findtext("info")
+            _, index = read_http(info)
+            _, checksum = read_http(directory.findtext("checksum"))
+            require(hashlib.sha256(index).hexdigest() == checksum.decode("ascii").strip(),
+                    f"Live catalog checksum mismatch: {info}")
+            relative = info.removeprefix(repo.findtext(extension + "/dir/datadir"))
+            require(index == (ROOT / relative).read_bytes(), f"Public catalog differs from this revision: {info}")
     print(f"{'Live' if live else 'Local'} installation source passed: {url} -> {name} ({len(data)} bytes)")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true", help="also fetch the public GitHub Pages URL")
-    check(parser.parse_args().live)
+    parser.add_argument("--listing-only", action="store_true", help="skip dependency downloads for an offline listing check")
+    args = parser.parse_args()
+    check(args.live)
+    if not args.live and not args.listing_only:
+        from test_dependencies import check as check_dependencies
+        check_dependencies()
