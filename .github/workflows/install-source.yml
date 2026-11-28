@@ -1,0 +1,32 @@
+name: Kodi installation source
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-source-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the proposed directory listing and bootstrap ZIP
+        run: python3 test_install_source.py
+      - name: Check the live File manager URL after Pages publishes
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          for attempt in {1..30}; do
+            if python3 test_install_source.py --live; then exit 0; fi
+            if [ "$attempt" -lt 30 ]; then sleep 25; fi
+          done
+          exit 1
