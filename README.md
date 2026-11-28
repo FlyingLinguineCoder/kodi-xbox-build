@@ -10,14 +10,20 @@ Enter this address in Kodi File manager. The first character is `h`. Include the
 https://flyinglinguinecoder.github.io/kodi-xbox-build/
 ```
 
-1. On Xbox, use the D-pad to move, **A** to select, and **B** to go back. From Kodi Home, select the **Settings** gear, then **File manager → Add source → <None>**. Clear the entire path field, enter the address above, and select **OK**. In the name field enter **Xbox Build**, then select **OK** to save.
-2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.1.0.zip**. Go to **Settings → System → Add-ons** and enable **Unknown sources**. In the same section choose **Update official add-ons from → Any repositories**. If the option is hidden, select the settings level at the bottom left until it reads **Standard** or higher. This setting applies to all installed repositories. The tested installation uses the built-in Kodi repository and Kodi Xbox Build.
-3. Go to **Settings → Add-ons → Install from zip file → Xbox Build**. Select **repository.kodixbox-0.1.0.zip** and wait for the **Kodi Xbox Build** installation notification.
-4. Select **Install from repository → Kodi Xbox Build → Program add-ons → Kodi Xbox Setup → Install**.
-5. Open **Kodi Xbox Setup → Install components**. Install Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. In **Settings → Add-ons → My add-ons → Video add-ons → TMDb Helper**, verify the installed version is **6.22.7** for this release. Select Nimbus Plus in **Settings → Interface → Skin**.
+1. On Xbox, use the D-pad to move, **A** to select, and **B** to go back. From Kodi Home, select the **Settings** gear, then **File manager â†’ Add source â†’ <None>**. Clear the entire path field, enter the address above, and select **OK**. In the name field enter **Xbox Build**, then select **OK** to save.
+2. Open **Xbox Build** in File manager. You should see **repository.kodixbox-0.2.0.zip**. Go to **Settings â†’ System â†’ Add-ons** and enable **Unknown sources**. In the same section choose **Update official add-ons from â†’ Any repositories**. If the option is hidden, select the settings level at the bottom left until it reads **Standard** or higher. This setting applies to all installed repositories. The tested installation uses the built-in Kodi repository and Kodi Xbox Build.
+3. Go to **Settings â†’ Add-ons â†’ Install from zip file â†’ Xbox Build**. Select **repository.kodixbox-0.2.0.zip** and wait for the **Kodi Xbox Build** installation notification.
+4. Select **Install from repository â†’ Kodi Xbox Build â†’ Program add-ons â†’ Kodi Xbox Setup â†’ Install**.
+5. Open **Kodi Xbox Setup â†’ Install components**. Install **MDBList Instant Refresh**, Nimbus Plus, Nimbus Plus Helper, TMDb Helper, MDBList Sync and Red Light. Confirm Kodi’s dependency prompts. In **Settings â†’ Add-ons â†’ My add-ons â†’ Video add-ons â†’ TMDb Helper**, verify the installed version is **6.22.7** for this release. Select Nimbus Plus in **Settings â†’ Interface â†’ Skin**.
 6. Reopen the wizard and choose **Apply layout / Repair / reconfigure**. Select or create your own watchlists, or defer linking. Review the changes before applying them. The wizard saves a local restore point.
 
-You can also download the [repository ZIP](https://raw.githubusercontent.com/FlyingLinguineCoder/kodi-xbox-build/main/repository.kodixbox-0.1.0.zip) and select it from storage using **Install from zip file**. GitHub's green **Code > Download ZIP** downloads the source tree; Kodi expects the repository ZIP linked above.
+You can also download the [repository ZIP](https://raw.githubusercontent.com/FlyingLinguineCoder/kodi-xbox-build/main/repository.kodixbox-0.2.0.zip) and select it from storage using **Install from zip file**. GitHub's green **Code > Download ZIP** downloads the source tree; Kodi expects the repository ZIP linked above.
+
+### Enable or repair MDBList Instant Refresh
+
+If you already have 0.1.0, use **Settings → Add-ons → left sidebar → Check for updates**. Install the available updates to **Kodi Xbox Build** and **Kodi Xbox Setup**. Verify the wizard shows version **0.2.0**, then open **Install components → MDBList Instant Refresh**. Kodi installs the public add-on as version **0.4.0**.
+
+Open **Apply layout / Repair / reconfigure → Select or create my two lists**. Enter your own API key in MDBList Sync when prompted. Choose a separate static list for movies and TV series, or create each list. After you confirm the layout, setup discovers the two widget containers and installs the Xbox Home controller mapping. On Home, highlight a movie or series and hold **Y** for half a second. Select **Add to watchlist** or **Remove from watchlist**. The action refreshes the matching widget. To select different lists or restore the mapping, open **MDBList Instant Refresh** from Program add-ons or repeat the repair step. **Roll back** restores the previous local layout and mapping.
 
 ### If Kodi says it couldn't retrieve directory information
 
@@ -27,7 +33,7 @@ Use your own accounts for MDBList, subtitles and playback services. On a configu
 
 ### If TMDb Helper reports a dependency error or shows version 5.4.16
 
-Choose **Any repositories** as described in step 2. Open **Settings → Add-ons**, press left to open the sidebar, then select **Check for updates**. After the refresh, retry TMDb Helper in the wizard. If 5.4.16 is already installed, open **Install from repository → Kodi Xbox Build → Video add-ons → TMDb Helper → Versions** and select **6.22.7** from **Kodi Xbox Build**. InfoTagger **0.1.0** installs as a dependency. You can use the repository ZIP you already installed.
+Choose **Any repositories** as described in step 2. Open **Settings â†’ Add-ons**, press left to open the sidebar, then select **Check for updates**. After the refresh, retry TMDb Helper in the wizard. If 5.4.16 is already installed, open **Install from repository â†’ Kodi Xbox Build â†’ Video add-ons â†’ TMDb Helper â†’ Versions** and select **6.22.7** from **Kodi Xbox Build**. InfoTagger **0.1.0** installs as a dependency. You can use the repository ZIP you already installed.
 
 ## Version 0.1.0
 
@@ -35,7 +41,7 @@ The repository fetches third-party components from their publishers. The install
 
 ## Installation checks for releases
 
-Run `python test_install_source.py` on each proposed change. It checks the listing, bootstrap, all repository SHA-256 files, every advertised add-on and the nine choices read directly from the packaged wizard. It follows required imports through the build and official Omega/Piers catalogs, checks minimum versions against the bundled Kodi APIs, and compares the downloadable ZIP manifests with their indexes. Use `--listing-only` for the offline listing check. After deployment, `python test_install_source.py --live` checks the public address, ZIP, and all five live catalogs and digests. GitHub Actions runs the proposed-release checks on pull requests and main, and the live check on main.
+Run `python test_install_source.py` on each proposed change. It checks the listing, bootstrap, all repository SHA-256 files, every advertised add-on and the component choices read directly from the packaged wizard. It follows required imports through the build and official Omega/Piers catalogs, checks minimum versions against the bundled Kodi APIs, and compares the downloadable ZIP manifests with their indexes. Use `--listing-only` for the offline listing check. After deployment, `python test_install_source.py --live` checks the public address, ZIP, and all five live catalogs and digests. GitHub Actions runs the proposed-release checks on pull requests and main, and the live check on main.
 
 For every release, follow the install steps on a fresh Windows installation and a separate Xbox Series X/S. Install the wizard, TMDb Helper and every offered component. Record the installed versions of TMDb Helper and its dependencies in STATUS.md and the handoff. Mark unavailable hardware as pending.
 

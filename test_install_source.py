@@ -97,4 +97,6 @@ if __name__ == "__main__":
     check(args.live)
     if not args.live and not args.listing_only:
         from test_dependencies import check as check_dependencies
+        from test_instant_refresh import check as check_refresh
+        check_refresh()
         check_dependencies()

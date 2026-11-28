@@ -194,7 +194,8 @@ def closure(published, stock, platform, choices):
 def check():
     for path in ROOT.rglob("*.sha256"):
         check_hash(path.with_suffix("").read_bytes(), path.read_bytes(), path.name)
-    bootstrap, = ROOT.glob("repository.kodixbox-*.zip")
+    repo = ET.parse(ROOT / "addons.xml").find("addon[@id='repository.kodixbox']")
+    bootstrap = ROOT / f"repository.kodixbox-{repo.attrib['version']}.zip"
     with ZipFile(bootstrap) as archive:
         manifest = ET.fromstring(archive.read("repository.kodixbox/addon.xml"))
     published = []
