@@ -1,5 +1,13 @@
 # Installation status
 
+## Version 0.2.3 · Red Light player integration
+
+Windows x64 Kodi 22.0 RC2 loaded the packaged wizard with TMDb Helper 6.22.7 and Red Light 3.2.2 in an isolated portable profile. Applying the layout with watchlists deferred installed OldManJax’s Source Select definition. TMDb Helper’s own discovery and default-selection queue returned exactly one matching movie action and one episode action. Both requested manual source selection. Red Light’s shipped router and source-preparation code accept both URLs.
+
+Two successive layout applications and rollbacks passed. The dedicated repair filled an empty episode default while retaining a custom movie default. Repeating repair preserved the file timestamp and checkpoint count. A later preference change and edited player file survived rollback. A separate reconfigured player retained precedence over a restored base definition.
+
+The prepublication Windows run used staged packages. The HTTP loopback ZIP appeared in File manager, but its catalog checksum fetch failed in Kodi. The actual player tests used an isolated profile with the components installed. Authenticated source listing, sustained provider playback and Xbox Series X/S installation and playback remain unverified.
+
 ## Version 0.2.2 · Hold X for video statistics
 
 On Windows x64 Kodi 22.0 RC2 with Nimbus Plus, the staged wizard installed the fullscreen X mapping with watchlists deferred. The targeted repair restored the missing file. Repeating repair preserved its modification time and the other keymaps. Red Light 3.2.2 played a generated local video through its playback plugin. Kodi’s OSD opened, and invoking Player Process Info twice opened and closed the overlay. These Windows checks invoked Kodi actions programmatically.

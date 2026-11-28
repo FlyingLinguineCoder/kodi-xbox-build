@@ -1,5 +1,13 @@
 # Installation test handoff
 
+## Version 0.2.3 · Red Light player acceptance
+
+For an existing installation, update the repository and wizard to 0.2.3, enable TMDb Helper and Red Light, and choose **Kodi Xbox Setup → Repair Red Light players**. Fresh installations receive both defaults with the first layout.
+
+For each release, run `python test_install_source.py` before publication and repeat with `--live` afterward. In a disposable Windows Kodi profile, apply the layout with both defaults empty. Verify Red Light - Source Select separately for a movie and an episode. Confirm both request source selection and the episode carries its season and episode numbers. Repeat layout and repair, exercise an existing custom default and reconfigured copy, edit a preference after repair, then roll back. Verify other widgets, keymaps and accounts remain intact. The staged Windows results are recorded in [STATUS.md](STATUS.md).
+
+On a separate Xbox Series X/S and an authorized playback account, select a source for one movie and one episode, start each stream, then verify the controller shortcuts during playback.
+
 ## Version 0.2.2 · Hold X for video statistics
 
 The 0.2.2 live Windows installation and Red Light playback checks passed, including repair of a missing mapping. Existing users can install the mapping through **Apply layout / Repair / reconfigure → Repair Hold X for video statistics**. The full layout also installs it when watchlist setup is deferred. Repeat release checks cover the fullscreen X actions, the existing Home Hold Y binding, custom keymaps, missing-file repair and repeat repair. Check the controller from fullscreen playback on the next available Series X/S test installation. [Windows results and hardware coverage](STATUS.md)
