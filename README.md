@@ -34,3 +34,8 @@ The repository fetches third-party components from their publishers. The install
 Run `python test_install_source.py` on a proposed change and `python test_install_source.py --live` after GitHub Pages deploys. The checks read the installation address from this guide, verify the ZIP that Kodi's directory parser can see, and validate the repository manifest and checksum. GitHub Actions runs these checks on pull requests and updates to main.
 
 For a release, also open the published source in File manager on a clean Windows Kodi profile and an Xbox Series X/S, select the ZIP through **Install from zip file**, and confirm **Kodi Xbox Build** appears under **Install from repository**. Record the Kodi version, platform and outcome for each test.
+
+| Repository version | Platform | Result |
+| --- | --- | --- |
+| 0.1.0 | Windows, Kodi 21.3 and 22.0 RC2 | File manager displayed the published ZIP. Selecting it through **Install from zip file** installed and enabled the repository. |
+| 0.1.0 | Xbox Series X/S | Physical console verification pending. |
