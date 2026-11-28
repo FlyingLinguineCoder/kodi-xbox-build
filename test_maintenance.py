@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZipFile
 
-from test_dependencies import ROOT, WIZARD
+from test_dependencies import RAW, ROOT, WIZARD, wizard_groups
 
 ROUTE = "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=movie&hide_unaired=true"
 EZ = "script.ezmaintenanceplus"
@@ -19,6 +19,8 @@ def check():
     def package(ident):
         version = catalog.find(f"addon[@id='{ident}']").attrib["version"]
         return ZipFile(ROOT / ident / f"{ident}-{version}.zip")
+    core, optional = wizard_groups((catalog.find(f"addon[@id='{WIZARD}']"), RAW))
+    assert EZ in optional and EZ not in core, "EZ Maintenance+ must be an optional wizard choice"
     with package(EZ) as archive:
         settings = ET.fromstring(archive.read(EZ + "/resources/settings.xml"))
         for key, value in (("startup.cache", "false"), ("autoCleanDays", "0")):

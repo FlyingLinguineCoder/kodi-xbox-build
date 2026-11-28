@@ -1,5 +1,20 @@
 # Installation status
 
+## Version 0.2.1 · November 28, 2026
+
+A clean Windows x64 installation of Kodi 22.0 RC2 (21.90.902) browsed the public HTTPS source in File manager, installed the 0.2.1 repository ZIP through **Install from zip file**, installed Kodi Xbox Setup 0.2.1, and enabled all eleven offered components.
+
+| Check | Observed result |
+| --- | --- |
+| Trending Movies on a fresh layout | Nimbus Plus 0.2.11 and its 0.1.01 helper rendered the weekly TMDb movie route in Movies slot 2, container 22012. |
+| Repair on an existing layout | The test put the 0.2.0 route back into the test profile and ran the shipped **Repair Trending Movies only** action. A comparison of every managed file and Nimbus widget row found only the selected path changed. Repeating the repair was also tested. |
+| Restart | The repaired row and XML survived a full Kodi restart. TMDb Helper 6.22.7 returned 18 titled entries. The startup log contained zero occurrences of the reported `get_response` exception. |
+| Optional EZ Maintenance+ | Selected by name in the wizard. Kodi enabled 2026.04.05.0+kxb.1 with Requests 2.31.0 installed. The utility opened its eight-entry main menu. Fresh settings were `startup.cache=false` and `autoCleanDays=0`. The test opened no cleaning commands. |
+| Packaging | The Omega and Piers checks each resolved 27 add-ons and platform components. The release check compared 34 package manifests and their imports. The public bootstrap and five live catalog checks passed. |
+| Xbox Series X/S | Pending. No separate test console was available. |
+
+The clean install resolved InfoTagger 0.1.0, QRCode 6.1.0+matrix.3, Addon Signals 0.0.6+matrix.1 and Jurialmunkey Common 0.2.39. Public MDBList Instant Refresh installed as 0.4.0. The runtime test used a portable Kodi profile with no linked watchlists. The Nimbus layout test supplied the wizard dialog choices automatically.
+
 November 28, 2026 · repository 0.1.0 · TMDb Helper 6.22.7
 
 | Check | Result |

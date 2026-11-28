@@ -115,7 +115,7 @@ def verify_package(entry):
         raise ValueError(f"Package identity or imports differ from index: {url}")
 
 
-def wizard_choices(entry):
+def wizard_groups(entry):
     with ZipFile(BytesIO(read(package_url(*entry)))) as archive:
         tree = ast.parse(archive.read(f"{WIZARD}/default.py"))
     constants = {}
@@ -129,7 +129,12 @@ def wizard_choices(entry):
                     constants[target.id] = [
                         constants[item.id] if isinstance(item, ast.Name) else ast.literal_eval(item)
                         for item in statement.value.elts]
-    return constants["CORE"] + constants["EXTRAS"]
+    return constants["CORE"], constants["EXTRAS"]
+
+
+def wizard_choices(entry):
+    core, optional = wizard_groups(entry)
+    return core + optional
 
 
 def bundled(source):
