@@ -1,5 +1,13 @@
 # Installation status
 
+## Version 0.2.2 · Hold X for video statistics
+
+On Windows x64 Kodi 22.0 RC2 with Nimbus Plus, the staged wizard installed the fullscreen X mapping with watchlists deferred. The targeted repair restored the missing file. Repeating repair preserved its modification time and the other keymaps. Red Light 3.2.2 played a generated local video through its playback plugin. Kodi’s OSD opened, and invoking Player Process Info twice opened and closed the overlay. These Windows checks invoked Kodi actions programmatically.
+
+The publisher retired its Red Light 3.2.0 ZIP. The catalog now points to the publisher’s 3.2.2 at the same official source. All three imports and the 549 existing setting definitions kept their IDs, types and defaults. A nondefault setting survived the Windows upgrade test. The 27-widget layout and Instant Refresh package match 0.2.1.
+
+The owner confirmed the Hold X shortcut on a real Xbox Series X running Nimbus Plus. The 0.2.2 installer and repair still await physical Xbox Series X/S testing. The Windows playback test used local media without a provider account.
+
 ## Version 0.2.1 · November 28, 2026
 
 A clean Windows x64 installation of Kodi 22.0 RC2 (21.90.902) browsed the public HTTPS source in File manager, installed the 0.2.1 repository ZIP through **Install from zip file**, installed Kodi Xbox Setup 0.2.1, and enabled all eleven offered components.

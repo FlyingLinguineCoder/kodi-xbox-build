@@ -1,5 +1,9 @@
 # Installation test handoff
 
+## Version 0.2.2 · Hold X for video statistics
+
+Existing users can install the mapping through **Apply layout / Repair / reconfigure → Repair Hold X for video statistics**. The full layout also installs it when watchlist setup is deferred. Repeat release checks cover the fullscreen X actions, the existing Home Hold Y binding, custom keymaps, missing-file repair and repeat repair. Check the controller from fullscreen playback on the next available Series X/S test installation. [Windows results and hardware coverage](STATUS.md)
+
 ## Version 0.2.1 · November 28, 2026
 
 The public source serves `repository.kodixbox-0.2.1.zip`. Windows x64 Kodi 22.0 RC2 completed a clean install, opened optional EZ Maintenance+ with startup and scheduled cleaning disabled, and returned 18 titled entries from the repaired Trending Movies route after a cold restart. A separate Series X/S test remains pending. [Windows test results](STATUS.md)

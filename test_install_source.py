@@ -99,6 +99,8 @@ if __name__ == "__main__":
         from test_dependencies import check as check_dependencies
         from test_instant_refresh import check as check_refresh
         from test_maintenance import check as check_maintenance
+        from test_video_stats import check as check_video_stats
+        check_video_stats()
         check_maintenance()
         check_refresh()
         check_dependencies()
