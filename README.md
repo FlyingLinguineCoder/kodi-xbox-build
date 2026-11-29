@@ -43,9 +43,13 @@ In **Settings → Add-ons**, open the left sidebar and select **Check for update
 
 ### Enable or repair MDBList Instant Refresh
 
-If you already have 0.1.0, use **Settings → Add-ons → left sidebar → Check for updates**. Install the available updates to **Kodi Xbox Build** and **Kodi Xbox Setup**. Verify the wizard shows version **0.2.3**, then open **Install components → MDBList Instant Refresh**. Kodi installs the public add-on as version **0.4.0**.
+**Already using Instant Refresh 0.4.0?** Open **Settings → Add-ons → left sidebar → Check for updates**. If Kodi asks you to approve updates, open **Available updates → MDBList Instant Refresh → Update**. Verify **0.4.1** under **My add-ons → Program add-ons → MDBList Instant Refresh**. The existing Kodi Xbox Build repository supplies this update. Your current watchlist selections still apply.
 
-Open **Apply layout / Repair / reconfigure → Select or create my two lists**. Enter your own API key in MDBList Sync when prompted. Choose a separate static list for movies and TV series, or create each list. After you confirm the layout, setup discovers the two widget containers and installs the Xbox Home controller mapping. On Home, highlight a movie or series and hold **Y** for half a second. Select **Add to watchlist** or **Remove from watchlist**. The action refreshes the matching widget. To select different lists or restore the mapping, open **MDBList Instant Refresh** from Program add-ons or repeat the repair step. **Roll back** restores the previous local layout and mapping.
+Instant Refresh installs its Home shortcut when Kodi enables, updates or starts the add-on. It repairs the exact old public keymap in place and reloads Kodi’s keymaps immediately. On Home, highlight a movie or series and hold **Y** for **500 ms** to add or remove it from its watchlist. A short Y press keeps **FullScreen**. Existing Windows **Ctrl+Y** bindings and fullscreen **Hold X** keep their functions. An existing custom Home Y hold takes precedence. To retry shortcut installation, disable and re-enable Instant Refresh.
+
+**First-time setup:** Install **MDBList Instant Refresh** under **Kodi Xbox Setup → Install components**. Open **Apply layout / Repair / reconfigure → Select or create my two lists** and enter your own MDBList API key when prompted. Once you confirm the layout, setup discovers the two widget containers. A watchlist change refreshes the matching movie or TV widget.
+
+Windows x64 Kodi 22.0 RC2 loaded the repaired mapping during a running 0.4.0-to-0.4.1 upgrade. Physical Hold Y on Xbox Series X/S awaits device testing. Kodi 21.3 and 22 ignore joystick blocks with an empty controller profile. [Kodi controller mapper](https://github.com/xbmc/xbmc/blob/d686683a55d/xbmc/input/keymaps/joysticks/JoystickMapper.cpp)
 
 ### If Kodi says it couldn't retrieve directory information
 

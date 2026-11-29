@@ -10,7 +10,7 @@
     <description lang="en_GB">Install the public preset, configure MDBList, or restore the previous layout.</description>
     <platform>all</platform>
   </extension>
-</addon><addon id="script.kodixbox.instantrefresh" name="MDBList Instant Refresh" version="0.4.0" provider-name="Kodi Xbox Build">
+</addon><addon id="script.kodixbox.instantrefresh" name="MDBList Instant Refresh" version="0.4.1" provider-name="Kodi Xbox Build">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
     <import addon="script.kodixbox.setup" version="0.2.0" />
@@ -18,7 +18,8 @@
     <import addon="plugin.video.themoviedb.helper" version="6.22.7" />
   </requires>
   <extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>
-  <extension point="xbmc.addon.metadata"><summary lang="en_GB">Manage your own movie and TV watchlists from Nimbus Plus.</summary><description lang="en_GB">Hold Y on Home to change membership and refresh the matching widget. Open the add-on to configure or repair the binding in Kodi Xbox Setup.</description><platform>all</platform></extension>
+  <extension point="xbmc.service" library="shortcut.py" />
+  <extension point="xbmc.addon.metadata"><summary lang="en_GB">Manage your own movie and TV watchlists from Nimbus Plus.</summary><description lang="en_GB">Hold Y on Home to change membership and refresh the matching widget. Instant Refresh installs and repairs the Home controller shortcut when enabled, updated or started. Open the add-on to configure your watchlists.</description><platform>all</platform></extension>
 </addon><addon id="script.ezmaintenanceplus" name="EZ Maintenance+" version="2026.04.05.0+kxb.1" provider-name="aenema, peno">
   <requires>
     <import addon="script.module.requests" version="1.0.0" />

@@ -86,13 +86,14 @@ def check(live):
                     f"Live catalog checksum mismatch: {info}")
             relative = info.removeprefix(repo.findtext(extension + "/dir/datadir"))
             require(index == (ROOT / relative).read_bytes(), f"Public catalog differs from this revision: {info}")
-        wizard = catalog.find("addon[@id='script.kodixbox.setup']")
-        package = "script.kodixbox.setup/script.kodixbox.setup-" + wizard.attrib["version"] + ".zip"
         base = repo.findtext(extension + "/dir/datadir")
-        _, zip_bytes = read_http(base + package)
-        _, digest = read_http(base + package + ".sha256")
-        require(zip_bytes == (ROOT / package).read_bytes() and hashlib.sha256(zip_bytes).hexdigest() == digest.decode().strip(),
-                "The live wizard package or checksum differs from the tested release")
+        for ident in ("script.kodixbox.setup", "script.kodixbox.instantrefresh"):
+            addon = catalog.find(f"addon[@id='{ident}']")
+            package = f"{ident}/{ident}-{addon.attrib['version']}.zip"
+            _, zip_bytes = read_http(base + package)
+            _, digest = read_http(base + package + ".sha256")
+            require(zip_bytes == (ROOT / package).read_bytes() and hashlib.sha256(zip_bytes).hexdigest() == digest.decode().strip(),
+                    f"The live package or checksum differs from the tested release: {ident}")
     print(f"{'Live' if live else 'Local'} installation source passed: {url} -> {name} ({len(data)} bytes)")
 
 
